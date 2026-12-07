@@ -1,24 +1,212 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Gym Beast Fitness Studio | Indore</title>
+  <title>Gym Beast Fitness Studio | Indore</title>
 
-    <meta name="description" content="Welcome to Gym Beast Fitness Studio, Indore. Discover strength training, personal training, fitness programs and more.">
+  <meta name="description" content="Train stronger at Gym Beast Fitness Studio, Indore. Explore strength training, personal training, functional fitness and more.">
 
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+  <meta name="theme-color" content="#0a0a0a">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <h1>Gym Beast Fitness Studio</h1>
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="#home" class="brand" aria-label="Gym Beast home">
+      <span class="brand-name">GYM <span>BEAST</span></span>
+      <small>FITNESS STUDIO</small>
+    </a>
 
-    <p>Welcome to the official website of Gym Beast Fitness Studio, Indore.</p>
+    <button class="menu-toggle" aria-label="Open navigation"
+      aria-expanded="false" aria-controls="main-navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="main-navigation" class="main-navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#membership">Membership</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">JOIN NOW</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">GYM BEAST FITNESS STUDIO · INDORE</p>
+
+        <h1>BUILT BY<br>
+          <span>DISCIPLINE.</span><br>
+          DEFINED BY STRENGTH.
+        </h1>
+
+        <p class="hero-description">
+          Your fitness journey starts here. Train with purpose,
+          build strength and become a stronger version of yourself.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="button button-primary">JOIN NOW</a>
+          <a href="#programs" class="button button-outline">EXPLORE PROGRAMS</a>
+        </div>
+      </div>
+
+      <div class="hero-image" role="img"
+        aria-label="Gym Beast Fitness Studio training environment">
+      </div>
+
+      <div class="hero-accent">NO EXCUSES. JUST RESULTS.</div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="about section-padding" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">WELCOME TO GYM BEAST</p>
+        <h2>MORE THAN A GYM.<br><span>A FITNESS COMMUNITY.</span></h2>
+      </div>
+
+      <p class="section-description">
+        At Gym Beast Fitness Studio, we believe fitness is built
+        through consistency, dedication and the right guidance.
+        Whether you're starting your journey or taking your training
+        to the next level, we're here to help you progress.
+      </p>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section class="programs section-padding" id="programs">
+      <div class="section-heading">
+        <p class="eyebrow">TRAIN YOUR WAY</p>
+        <h2>OUR <span>PROGRAMS</span></h2>
+      </div>
+
+      <div class="program-grid">
+
+        <article class="program-card">
+          <div class="program-number">01</div>
+          <h3>STRENGTH TRAINING</h3>
+          <p>Build strength, improve performance and develop a stronger physique.</p>
+        </article>
+
+        <article class="program-card">
+          <div class="program-number">02</div>
+          <h3>PERSONAL TRAINING</h3>
+          <p>Get individual attention and structured guidance from a trainer.</p>
+        </article>
+
+        <article class="program-card">
+          <div class="program-number">03</div>
+          <h3>FUNCTIONAL FITNESS</h3>
+          <p>Improve mobility, coordination, endurance and everyday performance.</p>
+        </article>
+
+        <article class="program-card">
+          <div class="program-number">04</div>
+          <h3>CARDIO & CONDITIONING</h3>
+          <p>Work on cardiovascular fitness, stamina and overall conditioning.</p>
+        </article>
+
+        <article class="program-card">
+          <div class="program-number">05</div>
+          <h3>WEIGHT TRAINING</h3>
+          <p>Follow structured resistance training for your fitness goals.</p>
+        </article>
+
+        <article class="program-card">
+          <div class="program-number">06</div>
+          <h3>KICKBOXING</h3>
+          <p>Combine movement, coordination and conditioning in your training.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- MEMBERSHIP -->
+    <section class="membership section-padding" id="membership">
+      <div class="section-heading">
+        <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+        <h2>FIND YOUR <span>FIT.</span></h2>
+      </div>
+
+      <p class="section-description">
+        Explore our membership and training options.
+        Get in touch with our team to find the right plan for your goals.
+      </p>
+
+      <a href="#contact" class="button button-primary">ENQUIRE ABOUT MEMBERSHIP</a>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery section-padding" id="gallery">
+      <div class="section-heading">
+        <p class="eyebrow">INSIDE GYM BEAST</p>
+        <h2>THE <span>ENVIRONMENT.</span></h2>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-placeholder">GYM PHOTO 01</div>
+        <div class="gallery-placeholder">GYM PHOTO 02</div>
+        <div class="gallery-placeholder">GYM PHOTO 03</div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials section-padding" id="testimonials">
+      <div class="section-heading">
+        <p class="eyebrow">THE GYM BEAST EXPERIENCE</p>
+        <h2>REAL PEOPLE. <span>REAL PROGRESS.</span></h2>
+      </div>
+
+      <p class="section-description">
+        Your fitness journey is personal. We're building a community
+        where dedication, consistency and progress matter.
+      </p>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact section-padding" id="contact">
+      <div class="section-heading">
+        <p class="eyebrow">TAKE THE FIRST STEP</p>
+        <h2>READY TO <span>BEGIN?</span></h2>
+      </div>
+
+      <p class="section-description">
+        Have questions about membership or personal training?
+        Contact our team and we'll help you get started.
+      </p>
+
+      <a href="mailto:gymbeast.indore@gmail.com"
+        class="button button-primary">CONTACT GYM BEAST</a>
+
+      <p class="contact-email">gymbeast.indore@gmail.com</p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <a href="#home" class="brand">
+      <span class="brand-name">GYM <span>BEAST</span></span>
+      <small>FITNESS STUDIO</small>
+    </a>
+
+    <p>© <span id="current-year"></span> Gym Beast Fitness Studio. All rights reserved.</p>
+    <a href="#home">BACK TO TOP ↑</a>
+  </footer>
 
 </body>
-
 </html>
