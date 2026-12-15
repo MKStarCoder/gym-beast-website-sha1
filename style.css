@@ -746,6 +746,22 @@ img {
   .program-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+     .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pt-card {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .pt-pricing {
+    padding-left: 0;
+    padding-top: 24px;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
 }
 
 /* =========================================
