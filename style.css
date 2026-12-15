@@ -688,10 +688,15 @@ img {
     grid-template-columns: 1fr;
   }
 
-  .program-card {
+   .program-card {
     min-height: auto;
-    padding: 26px;
+    padding: 0;
   }
+
+  .program-body {
+    padding: 18px 22px 24px;
+  }
+
 
   .gallery-grid {
     grid-template-columns: 1fr;
