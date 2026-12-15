@@ -885,6 +885,17 @@ img {
   .program-body {
     padding: 18px 22px 24px;
   }
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pt-card {
+    padding: 26px 22px;
+  }
+
+  .pt-features {
+    grid-template-columns: 1fr;
+  }
 
 
   .gallery-grid {
