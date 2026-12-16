@@ -939,9 +939,10 @@ img {
     grid-template-columns: 1fr;
   }
 
-  .gallery-placeholder {
-    min-height: 240px;
+  .gallery-item {
+    aspect-ratio: 4 / 5;
   }
+
 
   .site-footer {
     padding: 35px 6%;
