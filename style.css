@@ -906,6 +906,9 @@ img {
     border-left: 0;
     border-top: 1px solid var(--border);
   }
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
 }
 
@@ -1049,6 +1052,13 @@ img {
 
   .gallery-item {
     aspect-ratio: 4 / 5;
+  }
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial-card {
+    padding: 24px 20px;
   }
 
 
