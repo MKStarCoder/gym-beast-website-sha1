@@ -1043,6 +1043,10 @@ img {
   .testimonials-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
 
 }
 
