@@ -1198,6 +1198,14 @@ img {
   .testimonial-card {
     padding: 24px 20px;
   }
+  .contact-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .enquiry-form-card {
+    padding: 26px 20px;
+  }
 
 
   .site-footer {
