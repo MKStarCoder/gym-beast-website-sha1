@@ -418,21 +418,108 @@
 
     <!-- CONTACT -->
     <section class="contact section-padding" id="contact">
-      <div class="section-heading">
-        <p class="eyebrow">TAKE THE FIRST STEP</p>
-        <h2>READY TO <span>BEGIN?</span></h2>
+      <div class="contact-layout">
+
+        <div class="contact-info">
+          <div class="section-heading">
+            <p class="eyebrow">TAKE THE FIRST STEP</p>
+            <h2>READY TO <span>BEGIN?</span></h2>
+          </div>
+
+          <p class="section-description">
+            Have questions about memberships, personal training, or current offers?
+            Message us directly on WhatsApp or send a quick enquiry and our team will
+            get back to you.
+          </p>
+
+          <div class="contact-actions">
+            <a
+              href="https://wa.me/919993100682?text=Hi%20Gym%20Beast%2C%20I%20would%20like%20to%20enquire%20about%20membership%20and%20training."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="button button-whatsapp"
+            >
+              CHAT ON WHATSAPP
+            </a>
+
+            <a href="tel:+919993100682" class="button button-outline">
+              CALL +91 99931 00682
+            </a>
+          </div>
+
+          <ul class="contact-details">
+            <li>
+              <span>WHATSAPP / PHONE</span>
+              <a href="https://wa.me/919993100682" target="_blank" rel="noopener noreferrer">+91 99931 00682</a>
+            </li>
+            <li>
+              <span>EMAIL</span>
+              <a href="mailto:gymbeast.indore@gmail.com">gymbeast.indore@gmail.com</a>
+            </li>
+            <li>
+              <span>LOCATION</span>
+              <p>Indore, Madhya Pradesh</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="enquiry-form-card">
+          <h3>SEND AN <span>ENQUIRY</span></h3>
+          <p class="enquiry-subtitle">Fill in your details to start your enquiry on WhatsApp.</p>
+
+          <form id="enquiry-form" class="enquiry-form">
+            <div class="form-group">
+              <label for="enquiry-name">FULL NAME *</label>
+              <input
+                type="text"
+                id="enquiry-name"
+                name="name"
+                placeholder="Enter your name"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="enquiry-phone">PHONE / WHATSAPP NUMBER *</label>
+              <input
+                type="tel"
+                id="enquiry-phone"
+                name="phone"
+                placeholder="Enter your 10-digit number"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="enquiry-interest">INTERESTED IN</label>
+              <select id="enquiry-interest" name="interest">
+                <option value="General Membership">General Membership</option>
+                <option value="Personal Training (₹5,000/month)">Personal Training (₹5,000/month)</option>
+                <option value="Strength / Weight Training">Strength / Weight Training</option>
+                <option value="Functional Fitness / Kickboxing">Functional Fitness / Kickboxing</option>
+                <option value="Seasonal Offer / Gym Visit">Seasonal Offer / Gym Visit</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="enquiry-message">GOAL OR MESSAGE (OPTIONAL)</label>
+              <textarea
+                id="enquiry-message"
+                name="message"
+                rows="3"
+                placeholder="Tell us your fitness goal or preferred timing"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="button button-primary">SEND ENQUIRY ON WHATSAPP</button>
+
+            <p id="enquiry-status" class="enquiry-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
       </div>
-
-      <p class="section-description">
-        Have questions about membership or personal training?
-        Contact our team and we'll help you get started.
-      </p>
-
-      <a href="mailto:gymbeast.indore@gmail.com"
-        class="button button-primary">CONTACT GYM BEAST</a>
-
-      <p class="contact-email">gymbeast.indore@gmail.com</p>
     </section>
+
 
   </main>
 
