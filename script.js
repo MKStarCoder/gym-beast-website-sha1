@@ -65,6 +65,47 @@ document.addEventListener("DOMContentLoaded", function () {
   if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
   }
+  // ENQUIRY FORM -> WHATSAPP
+  const enquiryForm = document.getElementById("enquiry-form");
+  const enquiryStatus = document.getElementById("enquiry-status");
+
+  if (enquiryForm) {
+    enquiryForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("enquiry-name").value.trim();
+      const phone = document.getElementById("enquiry-phone").value.trim();
+      const interest = document.getElementById("enquiry-interest").value;
+      const message = document.getElementById("enquiry-message").value.trim();
+
+      if (!name || !phone) {
+        if (enquiryStatus) {
+          enquiryStatus.textContent = "Please enter your name and phone number.";
+        }
+        return;
+      }
+
+      let whatsappText =
+        "Hi Gym Beast, I would like to make an enquiry:\n" +
+        "Name: " + name + "\n" +
+        "Phone: " + phone + "\n" +
+        "Interested in: " + interest;
+
+      if (message) {
+        whatsappText += "\nMessage: " + message;
+      }
+
+      const whatsappUrl =
+        "https://wa.me/919993100682?text=" + encodeURIComponent(whatsappText);
+
+      if (enquiryStatus) {
+        enquiryStatus.textContent = "Opening WhatsApp with your enquiry details...";
+      }
+
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      enquiryForm.reset();
+    });
+  }
 
   console.log("Gym Beast website loaded successfully.");
 
