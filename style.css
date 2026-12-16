@@ -831,15 +831,149 @@ img {
   background: var(--dark);
 }
 
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 48px;
+}
+
 .contact .section-description {
   margin-bottom: 28px;
 }
 
-.contact-email {
-  margin-top: 20px;
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 34px;
+}
+
+.button-whatsapp {
+  background: #25d366;
+  color: #080808;
+  border: 1px solid #25d366;
+  font-weight: 900;
+}
+
+.button-whatsapp:hover {
+  background: #1ebe5d;
+  border-color: #1ebe5d;
+  transform: translateY(-2px);
+}
+
+.contact-details {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.contact-details li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-details span {
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.contact-details a,
+.contact-details p {
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 700;
+  transition: color 0.25s ease;
+}
+
+.contact-details a:hover {
+  color: var(--red);
+}
+
+/* ENQUIRY FORM */
+
+.enquiry-form-card {
+  padding: 34px 30px;
+  background: var(--dark-card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--red);
+}
+
+.enquiry-form-card h3 {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+.enquiry-form-card h3 span {
+  color: var(--red);
+}
+
+.enquiry-subtitle {
   color: var(--grey);
   font-size: 14px;
+  margin-bottom: 24px;
 }
+
+.enquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group label {
+  color: var(--grey);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 14px;
+  background: #101010;
+  border: 1px solid var(--border);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.25s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--red);
+}
+
+.enquiry-form .button {
+  width: 100%;
+  margin-top: 4px;
+  cursor: pointer;
+}
+
+.enquiry-status {
+  color: #25d366;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 20px;
+}
+
 
 /* =========================================
    FOOTER
