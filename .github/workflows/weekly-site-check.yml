@@ -10,7 +10,8 @@ on:
 
 env:
   # Leave blank until Step 7. Once your GoDaddy domain is live, set e.g. "https://yourdomain.com"
-  LIVE_URL: ""
+  LIVE_URL: "https://gymbeastindore.com"
+
 
 jobs:
   site-audit:
