@@ -1,0 +1,136 @@
+name: Weekly Website Health Check
+
+on:
+  schedule:
+    # Runs every Monday at 9:00 AM IST (03:30 UTC)
+    - cron: "30 3 * * 1"
+  push:
+    branches: ["main"]
+  workflow_dispatch: # Allows manual runs from the GitHub Actions tab
+
+env:
+  # Leave blank until Step 7. Once your GoDaddy domain is live, set e.g. "https://yourdomain.com"
+  LIVE_URL: ""
+
+jobs:
+  site-audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check JavaScript syntax
+        run: node --check script.js
+
+      - name: Scan HTML, CSS, SEO, and asset paths
+        run: |
+          node << 'EOF'
+          const fs = require("fs");
+          const path = require("path");
+
+          const errors = [];
+          const warnings = [];
+
+          const html = fs.readFileSync("index.html", "utf8");
+          const css = fs.readFileSync("style.css", "utf8");
+
+          // 1. Verify all referenced assets exist (case-sensitive)
+          const assetPattern = /assets\/[A-Za-z0-9._-]+/g;
+          const referencedAssets = new Set([
+            ...(html.match(assetPattern) || []),
+            ...(css.match(assetPattern) || []),
+          ]);
+
+          for (const assetPath of referencedAssets) {
+            const dir = path.dirname(assetPath);
+            const file = path.basename(assetPath);
+            if (!fs.existsSync(dir) || !fs.readdirSync(dir).includes(file)) {
+              errors.push(`Missing asset (case-sensitive): ${assetPath}`);
+            }
+          }
+
+          // 2. Check for duplicate IDs in index.html
+          const ids = new Set();
+          for (const match of html.matchAll(/\bid="([^"]+)"/g)) {
+            const id = match[1];
+            if (ids.has(id)) {
+              errors.push(`Duplicate id found in index.html: "${id}"`);
+            }
+            ids.add(id);
+          }
+
+          // 3. Check internal #anchor links
+          for (const match of html.matchAll(/href="#([A-Za-z0-9_-]+)"/g)) {
+            const target = match[1];
+            if (!ids.has(target)) {
+              errors.push(`Broken internal link in index.html: href="#${target}"`);
+            }
+          }
+
+          // 4. Check all <img> tags have non-empty alt text
+          for (const match of html.matchAll(/<img\b[^>]*>/gi)) {
+            const tag = match[0];
+            const altMatch = tag.match(/\balt="([^"]*)"/i);
+            if (!altMatch || !altMatch[1].trim()) {
+              errors.push(`Image missing alt text: ${tag.slice(0, 80)}...`);
+            }
+          }
+
+          // 5. Check essential SEO tags
+          if (!/<title>[^<]+<\/title>/i.test(html)) {
+            errors.push("Missing or empty <title> tag in index.html");
+          }
+          if (!/<meta[^>]+name="description"[^>]+content="[^"]+"/i.test(html)) {
+            errors.push("Missing meta description in index.html");
+          }
+
+          // 6. Validate JSON-LD structured data if present
+          const jsonLdMatch = html.match(
+            /<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i
+          );
+          if (jsonLdMatch) {
+            try {
+              JSON.parse(jsonLdMatch[1]);
+            } catch (err) {
+              errors.push(`Invalid JSON-LD structured data: ${err.message}`);
+            }
+          } else {
+            warnings.push("No JSON-LD structured data block found.");
+          }
+
+          // 7. Check CSS brace balance (ignoring comments)
+          const cleanCss = css.replace(/\/\*[\s\S]*?\*\//g, "");
+          const openBraces = (cleanCss.match(/\{/g) || []).length;
+          const closeBraces = (cleanCss.match(/\}/g) || []).length;
+          if (openBraces !== closeBraces) {
+            errors.push(
+              `Unbalanced CSS braces in style.css: ${openBraces} "{" vs ${closeBraces} "}"`
+            );
+          }
+
+          if (warnings.length) {
+            console.log("Warnings:");
+            warnings.forEach((w) => console.log(" - " + w));
+          }
+
+          if (errors.length) {
+            console.error("Site audit failed with the following issues:");
+            errors.forEach((e) => console.error(" x " + e));
+            process.exit(1);
+          }
+
+          console.log(
+            `All checks passed! Verified ${referencedAssets.size} assets, ${ids.size} IDs, HTML/SEO, and CSS.`
+          );
+          EOF
+
+      - name: Check live website uptime
+        if: env.LIVE_URL != ''
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$LIVE_URL")
+          echo "HTTP status for $LIVE_URL: $STATUS"
+          if [ "$STATUS" -ne 200 ]; then
+            echo "Live site returned HTTP $STATUS"
+            exit 1
+          fi
