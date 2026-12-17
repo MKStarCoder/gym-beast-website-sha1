@@ -106,6 +106,128 @@ document.addEventListener("DOMContentLoaded", function () {
       enquiryForm.reset();
     });
   }
+  // POP-UP ENQUIRY MODAL (7 seconds + scroll)
+  const enquiryModal = document.getElementById("enquiry-modal");
+  const modalCloseBtn = document.getElementById("modal-close");
+  const popupForm = document.getElementById("popup-enquiry-form");
+  const popupStatus = document.getElementById("popup-status");
+
+  if (enquiryModal) {
+    let timePassed = false;
+    let hasScrolled = false;
+    let modalShown = false;
+
+    try {
+      modalShown = sessionStorage.getItem("gymBeastPopupShown") === "true";
+    } catch (e) {}
+
+    function openEnquiryModal() {
+      if (modalShown) return;
+
+      // Don't interrupt if the visitor is already typing in an input box
+      const activeTag = document.activeElement
+        ? document.activeElement.tagName
+        : "";
+      if (
+        activeTag === "INPUT" ||
+        activeTag === "TEXTAREA" ||
+        activeTag === "SELECT"
+      ) {
+        return;
+      }
+
+      modalShown = true;
+      try {
+        sessionStorage.setItem("gymBeastPopupShown", "true");
+      } catch (e) {}
+
+      enquiryModal.classList.add("open");
+      enquiryModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeEnquiryModal() {
+      enquiryModal.classList.remove("open");
+      enquiryModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+    }
+
+    function checkModalTrigger() {
+      if (timePassed && hasScrolled && !modalShown) {
+        openEnquiryModal();
+      }
+    }
+
+    // Condition 1: 7 seconds on the site
+    setTimeout(function () {
+      timePassed = true;
+      checkModalTrigger();
+    }, 7000);
+
+    // Condition 2: Visitor scrolls down at least 150px
+    window.addEventListener(
+      "scroll",
+      function onFirstScroll() {
+        if (window.scrollY > 150) {
+          hasScrolled = true;
+          window.removeEventListener("scroll", onFirstScroll);
+          checkModalTrigger();
+        }
+      },
+      { passive: true }
+    );
+
+    if (modalCloseBtn) {
+      modalCloseBtn.addEventListener("click", closeEnquiryModal);
+    }
+
+    enquiryModal.addEventListener("click", function (event) {
+      if (event.target === enquiryModal) {
+        closeEnquiryModal();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && enquiryModal.classList.contains("open")) {
+        closeEnquiryModal();
+      }
+    });
+
+    if (popupForm) {
+      popupForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("popup-name").value.trim();
+        const phone = document.getElementById("popup-phone").value.trim();
+        const interest = document.getElementById("popup-interest").value;
+
+        if (!name || !phone) {
+          if (popupStatus) {
+            popupStatus.textContent = "Please enter your name and phone number.";
+          }
+          return;
+        }
+
+        const whatsappText =
+          "Hi Gym Beast, I'd like to enquire:\n" +
+          "Name: " + name + "\n" +
+          "Phone: " + phone + "\n" +
+          "Interested in: " + interest;
+
+        const whatsappUrl =
+          "https://wa.me/919993100682?text=" + encodeURIComponent(whatsappText);
+
+        if (popupStatus) {
+          popupStatus.textContent = "Opening WhatsApp...";
+        }
+
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        popupForm.reset();
+
+        setTimeout(closeEnquiryModal, 800);
+      });
+    }
+  }
 
   console.log("Gym Beast website loaded successfully.");
 
