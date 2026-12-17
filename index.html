@@ -523,6 +523,49 @@
                 GET DIRECTIONS ON GOOGLE MAPS →
               </a>
             </li>
+            <li>
+              <span>CONNECT & LOCATION</span>
+              <div class="social-links">
+                <a
+                  href="https://www.instagram.com/gymbeast.indore/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-link"
+                  aria-label="Follow Gym Beast on Instagram"
+                >
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </a>
+
+                <a
+                  href="https://www.facebook.com/profile.php?id=61573490640498"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-link"
+                  aria-label="Follow Gym Beast on Facebook"
+                >
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <path d="M14 9h3V5h-3c-2.8 0-5 2.2-5 5v2H6v4h3v6h4v-6h3.2l.8-4H13v-2c0-.6.4-1 1-1z"></path>
+                  </svg>
+                </a>
+
+                <a
+                  href="https://maps.app.goo.gl/dRzUXt2rtN5noj4M7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-link"
+                  aria-label="Find Gym Beast on Google Maps"
+                >
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </a>
+              </div>
+            </li>
 
           </ul>
         </div>
@@ -629,8 +672,116 @@
 
 
     <p>© <span id="current-year"></span> Gym Beast Fitness Studio. All rights reserved.</p>
+        <div class="social-links" aria-label="Social media and location links">
+      <a
+        href="https://www.instagram.com/gymbeast.indore/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link"
+        aria-label="Follow Gym Beast on Instagram"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+
+      <a
+        href="https://www.facebook.com/profile.php?id=61573490640498"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link"
+        aria-label="Follow Gym Beast on Facebook"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M14 9h3V5h-3c-2.8 0-5 2.2-5 5v2H6v4h3v6h4v-6h3.2l.8-4H13v-2c0-.6.4-1 1-1z"></path>
+        </svg>
+      </a>
+
+      <a
+        href="https://maps.app.goo.gl/dRzUXt2rtN5noj4M7"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-link"
+        aria-label="Find Gym Beast on Google Maps"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+      </a>
+    </div>
+
     <a href="#home">BACK TO TOP ↑</a>
   </footer>
+
+    <!-- POP-UP ENQUIRY MODAL -->
+  <div
+    id="enquiry-modal"
+    class="enquiry-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-card">
+      <button
+        type="button"
+        id="modal-close"
+        class="modal-close"
+        aria-label="Close enquiry form"
+      >
+        ×
+      </button>
+
+      <p class="eyebrow">QUICK ENQUIRY</p>
+      <h3 id="modal-title">START AT <span>GYM BEAST</span></h3>
+      <p class="modal-subtitle">
+        Drop your details to get membership pricing & current offers on WhatsApp.
+      </p>
+
+      <form id="popup-enquiry-form" class="modal-form">
+        <div class="modal-field">
+          <label for="popup-name">NAME *</label>
+          <input
+            type="text"
+            id="popup-name"
+            name="name"
+            placeholder="Your full name"
+            required
+          >
+        </div>
+
+        <div class="modal-field">
+          <label for="popup-phone">WHATSAPP / PHONE *</label>
+          <input
+            type="tel"
+            id="popup-phone"
+            name="phone"
+            placeholder="Your 10-digit number"
+            required
+          >
+        </div>
+
+        <div class="modal-field">
+          <label for="popup-interest">INTERESTED IN</label>
+          <select id="popup-interest" name="interest">
+            <option value="General Membership">General Membership</option>
+            <option value="Personal Training (₹5,000/month)">Personal Training (₹5,000/month)</option>
+            <option value="Seasonal Offer / Gym Visit">Seasonal Offer / Gym Visit</option>
+          </select>
+        </div>
+
+        <button type="submit" class="button button-whatsapp">
+          SEND ON WHATSAPP
+        </button>
+
+        <p id="popup-status" class="modal-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
 
 </body>
 </html>
