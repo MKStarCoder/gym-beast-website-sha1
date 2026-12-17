@@ -228,6 +228,45 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
   }
+  // TESTIMONIALS CAROUSEL
+  const testimonialsTrack = document.getElementById("testimonials-track");
+  const prevReviewBtn = document.getElementById("testimonials-prev");
+  const nextReviewBtn = document.getElementById("testimonials-next");
+
+  if (testimonialsTrack && prevReviewBtn && nextReviewBtn) {
+    function getScrollStep() {
+      const firstCard = testimonialsTrack.querySelector(".testimonial-card");
+      return firstCard ? firstCard.offsetWidth + 20 : 320;
+    }
+
+    nextReviewBtn.addEventListener("click", function () {
+      const maxScroll =
+        testimonialsTrack.scrollWidth - testimonialsTrack.clientWidth;
+
+      if (testimonialsTrack.scrollLeft >= maxScroll - 10) {
+        testimonialsTrack.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        testimonialsTrack.scrollBy({
+          left: getScrollStep(),
+          behavior: "smooth",
+        });
+      }
+    });
+
+    prevReviewBtn.addEventListener("click", function () {
+      if (testimonialsTrack.scrollLeft <= 10) {
+        testimonialsTrack.scrollTo({
+          left: testimonialsTrack.scrollWidth,
+          behavior: "smooth",
+        });
+      } else {
+        testimonialsTrack.scrollBy({
+          left: -getScrollStep(),
+          behavior: "smooth",
+        });
+      }
+    });
+  }
 
   console.log("Gym Beast website loaded successfully.");
 
