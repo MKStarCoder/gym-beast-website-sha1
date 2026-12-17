@@ -24,8 +24,9 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 86px;
 }
+
 
 body {
   background: var(--black);
