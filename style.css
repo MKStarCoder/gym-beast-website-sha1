@@ -1145,13 +1145,23 @@ img {
     padding: 12px 5%;
   }
 
+   .brand {
+    gap: 10px;
+  }
+
+  .brand-logo {
+    height: 42px;
+  }
+
   .brand-name {
-    font-size: 25px;
+    font-size: 30px;
   }
 
   .brand small {
     font-size: 9px;
+    letter-spacing: 3px;
   }
+
 
   .menu-toggle {
     display: block;
