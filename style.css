@@ -72,15 +72,32 @@ img {
 
 .brand {
   display: inline-flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   line-height: 1;
   flex-shrink: 0;
 }
 
+.brand-logo {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
 .brand-name {
-  font-size: 29px;
-  font-weight: 900;
-  letter-spacing: -1.5px;
+  font-family: "Bebas Neue", Arial, Helvetica, sans-serif;
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  line-height: 0.95;
 }
 
 .brand-name span {
@@ -90,10 +107,11 @@ img {
 .brand small {
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 4px;
-  margin-top: 6px;
+  letter-spacing: 3.5px;
+  margin-top: 4px;
   color: var(--grey);
 }
+
 
 .main-navigation {
   display: flex;
