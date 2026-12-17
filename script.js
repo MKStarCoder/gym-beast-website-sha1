@@ -106,25 +106,34 @@ document.addEventListener("DOMContentLoaded", function () {
       enquiryForm.reset();
     });
   }
-  // POP-UP ENQUIRY MODAL (7 seconds + scroll)
+  // POP-UP ENQUIRY MODAL (7 seconds + scroll, 1 reminder if closed)
   const enquiryModal = document.getElementById("enquiry-modal");
   const modalCloseBtn = document.getElementById("modal-close");
   const popupForm = document.getElementById("popup-enquiry-form");
   const popupStatus = document.getElementById("popup-status");
 
   if (enquiryModal) {
+    const INITIAL_DELAY_MS = 7000;   // 7 seconds before first popup
+    const REOPEN_DELAY_MS = 45000;   // 45 seconds before reminder if closed
+    const MAX_SHOWS = 2;             // Max popups per session (1st + 1 reminder)
+
     let timePassed = false;
     let hasScrolled = false;
-    let modalShown = false;
+    let showCount = 0;
+    let popupSubmitted = false;
+    let reopenTimer = null;
 
     try {
-      modalShown = sessionStorage.getItem("gymBeastPopupShown") === "true";
+      showCount = parseInt(sessionStorage.getItem("gymBeastPopupCount") || "0", 10);
+      popupSubmitted = sessionStorage.getItem("gymBeastPopupSubmitted") === "true";
     } catch (e) {}
 
     function openEnquiryModal() {
-      if (modalShown) return;
+      if (popupSubmitted || showCount >= MAX_SHOWS || enquiryModal.classList.contains("open")) {
+        return;
+      }
 
-      // Don't interrupt if the visitor is already typing in an input box
+      // If visitor is typing in a form field, wait 15 seconds and check again
       const activeTag = document.activeElement
         ? document.activeElement.tagName
         : "";
@@ -133,12 +142,14 @@ document.addEventListener("DOMContentLoaded", function () {
         activeTag === "TEXTAREA" ||
         activeTag === "SELECT"
       ) {
+        clearTimeout(reopenTimer);
+        reopenTimer = setTimeout(openEnquiryModal, 15000);
         return;
       }
 
-      modalShown = true;
+      showCount += 1;
       try {
-        sessionStorage.setItem("gymBeastPopupShown", "true");
+        sessionStorage.setItem("gymBeastPopupCount", String(showCount));
       } catch (e) {}
 
       enquiryModal.classList.add("open");
@@ -150,32 +161,41 @@ document.addEventListener("DOMContentLoaded", function () {
       enquiryModal.classList.remove("open");
       enquiryModal.setAttribute("aria-hidden", "true");
       document.body.classList.remove("modal-open");
+
+      clearTimeout(reopenTimer);
+
+      // Schedule one reminder if closed without submitting
+      if (!popupSubmitted && showCount < MAX_SHOWS) {
+        reopenTimer = setTimeout(openEnquiryModal, REOPEN_DELAY_MS);
+      }
     }
 
     function checkModalTrigger() {
-      if (timePassed && hasScrolled && !modalShown) {
+      if (timePassed && hasScrolled && showCount === 0 && !popupSubmitted) {
         openEnquiryModal();
       }
     }
 
-    // Condition 1: 7 seconds on the site
-    setTimeout(function () {
-      timePassed = true;
-      checkModalTrigger();
-    }, 7000);
+    if (!popupSubmitted && showCount < MAX_SHOWS) {
+      // Condition 1: 7 seconds on the site
+      setTimeout(function () {
+        timePassed = true;
+        checkModalTrigger();
+      }, INITIAL_DELAY_MS);
 
-    // Condition 2: Visitor scrolls down at least 150px
-    window.addEventListener(
-      "scroll",
-      function onFirstScroll() {
-        if (window.scrollY > 150) {
-          hasScrolled = true;
-          window.removeEventListener("scroll", onFirstScroll);
-          checkModalTrigger();
-        }
-      },
-      { passive: true }
-    );
+      // Condition 2: Visitor scrolls down at least 150px
+      window.addEventListener(
+        "scroll",
+        function onFirstScroll() {
+          if (window.scrollY > 150) {
+            hasScrolled = true;
+            window.removeEventListener("scroll", onFirstScroll);
+            checkModalTrigger();
+          }
+        },
+        { passive: true }
+      );
+    }
 
     if (modalCloseBtn) {
       modalCloseBtn.addEventListener("click", closeEnquiryModal);
@@ -208,6 +228,12 @@ document.addEventListener("DOMContentLoaded", function () {
           return;
         }
 
+        popupSubmitted = true;
+        clearTimeout(reopenTimer);
+        try {
+          sessionStorage.setItem("gymBeastPopupSubmitted", "true");
+        } catch (e) {}
+
         const whatsappText =
           "Hi Gym Beast, I'd like to enquire:\n" +
           "Name: " + name + "\n" +
@@ -228,6 +254,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
   }
+
   // TESTIMONIALS CAROUSEL
   const testimonialsTrack = document.getElementById("testimonials-track");
   const prevReviewBtn = document.getElementById("testimonials-prev");
