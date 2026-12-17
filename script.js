@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (enquiryModal) {
     const INITIAL_DELAY_MS = 7000;   // 7 seconds before first popup
-    const REOPEN_DELAY_MS = 45000;   // 45 seconds before reminder if closed
+    const REOPEN_DELAY_MS = 30000;   // 30 seconds before reminder if closed
     const MAX_SHOWS = 2;             // Max popups per session (1st + 1 reminder)
 
     let timePassed = false;
