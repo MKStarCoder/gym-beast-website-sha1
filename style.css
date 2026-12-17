@@ -1332,9 +1332,10 @@ body.modal-open {
     border-left: 0;
     border-top: 1px solid var(--border);
   }
-  .testimonials-grid {
-    grid-template-columns: repeat(2, 1fr);
+    .testimonial-card {
+    flex: 0 0 calc((100% - 20px) / 2);
   }
+
   .contact-layout {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -1493,13 +1494,21 @@ body.modal-open {
   .gallery-item {
     aspect-ratio: 4 / 5;
   }
-  .testimonials-grid {
-    grid-template-columns: 1fr;
+    .testimonials-carousel {
+    gap: 8px;
   }
 
   .testimonial-card {
+    flex: 0 0 100%;
     padding: 24px 20px;
   }
+
+  .carousel-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
   .contact-actions {
     flex-direction: column;
     align-items: stretch;
